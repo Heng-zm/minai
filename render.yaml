@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: telegram-webapp-crm
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: DATABASE_PATH
+        value: data/telegram_webapp.sqlite3
+      - key: MAX_AUTH_AGE_SECONDS
+        value: "86400"
